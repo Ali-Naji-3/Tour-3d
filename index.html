@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2JZ engine in 3D</title>
+<meta name="claude:search" content="An interactive 3D website about the Toyota 2JZ-GTE twin-turbo inline-six. Scroll through the iron block, crank and pistons, valvetrain, sequential turbos and intake on a moving model, then explode it, see through it, pick any of 19 parts and rev it with sound. Red studio look with white type, plus a spec sheet, versions, timeline and power guide. Also: Supra engine explorer, engine cutaway, 3D engine viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="lib/three.core.min.js">
+</head>
+<body>
+
+<div class="stage">
+<canvas id="view" aria-label="3D model of the 2JZ-GTE engine. Drag to turn it."></canvas>
+<p id="loading" role="status">Building the engine…</p>
+</div>
+
+<header>
+  <a class="logo" href="#top">2JZ-GTE</a>
+  <nav aria-label="Sections">
+    <a href="#block">Tour</a><a href="#workshop">Workshop</a><a href="#specs">Specs</a><a href="#versions">Versions</a><a href="#build">Build</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section data-ch="hero" class="hero"><div class="text">
+    <h1>Toyota’s 2JZ-GTE, taken apart in 3D</h1>
+    <p>The three-litre straight six from the A80 Supra: an iron block, twenty-four valves and two turbos that take turns. Scroll to go inside it, or drag the engine to turn it.</p>
+    <dl class="figures">
+      <div><dt>Displacement</dt><dd>2,997 cc</dd></div>
+      <div><dt>Export power</dt><dd>320 hp</dd></div>
+      <div><dt>Compression</dt><dd>8.5:1</dd></div>
+    </dl>
+    <p class="go"><a class="btn" href="#block">Start the tour</a><a class="btn line" href="#workshop">Open the workshop</a></p>
+  </div></section>
+
+  <section data-ch="block" id="block"><div class="text">
+    <h2>The block is why it survives</h2>
+    <p>Toyota cast it in iron and closed the deck. Metal bridges the gap between the top of each cylinder and the outer wall, so the bores stay round when cylinder pressure climbs far past the factory figure.</p>
+    <p>Below that, seven main bearings hold the crank, one on each side of every cylinder. The turbo engine shares this basic block, its crank and its rods with the ordinary 2JZ&#8209;GE.</p>
+    <dl class="figures">
+      <div><dt>Bore and stroke</dt><dd>86 × 86 mm</dd></div>
+      <div><dt>Main bearings</dt><dd>7</dd></div>
+      <div><dt>Main journal</dt><dd>62 mm</dd></div>
+    </dl>
+  </div></section>
+
+  <section data-ch="rotating" id="rotating"><div class="text">
+    <h2>Six pistons that cancel each other out</h2>
+    <p>The pistons move in pairs: 1 with 6, 2 with 5, 3 with 4. For every pair going up there is mass going down, so a straight six has no primary or secondary shake and needs no balance shafts.</p>
+    <p>One cylinder fires every 120° of crank rotation. Watch the order run along the strip; it matches the model.</p>
+    <ol id="strokes" aria-label="Cylinders in firing order with their current stroke"></ol>
+    <p class="fine">Motion on this page runs at one twentieth of real speed.</p>
+  </div></section>
+
+  <section data-ch="valvetrain" id="valvetrain"><div class="text">
+    <h2>Two cams, 24 valves, one belt</h2>
+    <p>A toothed belt turns both camshafts at half crank speed. Each lobe presses straight down on a bucket over the valve, so there is very little moving mass between the cam and the port.</p>
+    <p>The intake and exhaust valves lean apart at 45°. That leaves room for a spark plug in the middle of the chamber, where the flame has the shortest distance to travel in every direction.</p>
+    <dl class="figures">
+      <div><dt>Intake clearance</dt><dd>0.15–0.25 mm</dd></div>
+      <div><dt>Exhaust clearance</dt><dd>0.25–0.35 mm</dd></div>
+    </dl>
+  </div></section>
+
+  <section data-ch="turbos" id="turbos"><div class="text">
+    <h2>Two turbos that take turns</h2>
+    <p>One big turbo is lazy, one small turbo runs out of breath. Toyota used two and brought them in one after the other. Move the engine speed and watch where the exhaust goes.</p>
+    <div class="tool">
+      <label for="turborpm">Engine speed <output id="turbonow" for="turborpm">2,600 rpm</output></label>
+      <input type="range" id="turborpm" min="1200" max="6800" step="100" value="2600">
+      <div class="zones" aria-hidden="true"><i style="flex:23">Turbo 1</i><i style="flex:5"></i><i style="flex:28">Both</i></div>
+      <h3 id="stagename">Turbo 1 alone</h3>
+      <p id="stagetext" aria-live="polite">Every bit of exhaust goes through turbo 1, so it builds boost early. Turbo 2 is shut off on both sides.</p>
+    </div>
+    <p class="fine"><b class="hot"></b>Exhaust <b class="cold"></b>Fresh air. Switch points are approximate; published figures range from about 3,500 to 4,500 rpm.</p>
+  </div></section>
+
+  <section data-ch="intake" id="intake"><div class="text">
+    <h2>Cool air, measured fuel, direct spark</h2>
+    <p>After the intercooler, air passes the throttle and fills the surge tank along the side of the engine. Six runners carry it down to the ports, where an injector sprays each cylinder in turn.</p>
+    <p>There is a coil directly above every plug. With no distributor to wear out or arc over, the spark stays strong at high boost.</p>
+    <dl class="figures">
+      <div><dt>Injectors, Japan</dt><dd>440 cc/min</dd></div>
+      <div><dt>Injectors, export</dt><dd>550 cc/min</dd></div>
+    </dl>
+  </div></section>
+
+  <section data-ch="workshop" id="workshop"><div class="text shop">
+    <h2>Your turn in the workshop</h2>
+    <div class="dash">
+      <svg viewBox="0 0 200 164" role="img" aria-label="Tachometer">
+        <g id="ticks"></g>
+        <path class="track" pathLength="100" d="M30.7 140A80 80 0 1 1 169.3 140"/>
+        <path id="tachfill" pathLength="100" d="M30.7 140A80 80 0 1 1 169.3 140"/>
+        <g id="needle" transform="rotate(-120 100 100)"><path d="M97 108L99 34h2l2 74z"/></g>
+        <circle cx="100" cy="100" r="9"/>
+        <text id="tachnum" x="100" y="140">0</text><text class="unit" x="100" y="157">rpm</text>
+      </svg>
+      <div>
+        <button type="button" id="ignition" class="btn" aria-pressed="false">Start engine</button>
+        <button type="button" id="rev" class="btn line">Hold to rev</button>
+      </div>
+      <dl>
+        <div><dt>Firings per second</dt><dd id="firing">0</dd></div>
+        <div><dt>Piston speed, m/s</dt><dd id="piston">0</dd></div>
+        <div><dt>Camshaft rpm</dt><dd id="camspeed">0</dd></div>
+      </dl>
+    </div>
+    <div class="row">
+      <label for="explode" class="grow">Pull apart<input type="range" id="explode" min="0" max="100" value="0"></label>
+      <div class="seg" role="group" aria-label="Look"><button type="button" data-view="solid" aria-pressed="true">Solid</button><button type="button" data-view="xray" aria-pressed="false">X-ray</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button" id="further" aria-label="Zoom out">−</button><button type="button" id="closer" aria-label="Zoom in">+</button><button type="button" id="reset">Reset</button></div>
+    </div>
+    <div id="partlist" role="group" aria-label="Parts"></div>
+    <div id="partinfo" aria-live="polite"><h3>Whole engine</h3><p>Pick a part from the list or tap it on the engine. Drag to turn the model.</p></div>
+  </div></section>
+</main>
+
+<div class="solid">
+  <section id="specs" class="paper">
+    <div class="in">
+      <h2>2JZ-GTE spec sheet</h2>
+      <dl id="speclist"></dl>
+      <div class="two">
+        <div>
+          <h3>Factory output</h3>
+          <div id="output"></div>
+        </div>
+        <div>
+          <h3>Tightening torque</h3>
+          <p>Each bolt is pulled to a low torque, then turned by angle. Confirm against the manual for your exact engine before you build.</p>
+          <ul id="torque"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="versions" class="ink">
+    <div class="in">
+      <h2>One block, three engines</h2>
+      <div id="variants"></div>
+      <h2>From Aristo to legend</h2>
+      <ol id="years"></ol>
+    </div>
+  </section>
+
+  <section id="build" class="red">
+    <div class="in">
+      <h2>How far it goes</h2>
+      <p>Typical horsepower at each level. Stock figures are at the crank; the higher ones are what builders report and depend heavily on fuel, turbo and tuning.</p>
+      <div id="power"></div>
+      <h2>What to check on a used one</h2>
+      <dl id="watch"></dl>
+    </div>
+  </section>
+
+  <footer class="ink"><div class="in">
+    <div>
+      <p class="logo">2JZ-GTE</p>
+      <p>The model is built in code from the real bore, stroke, rod length and valve angle. Castings, brackets and pipe routes are representative, so do not use it for measurements.</p>
+      <p>An independent fan project. Not affiliated with Toyota.</p>
+    </div>
+    <div><h3>Sources</h3><ul id="sources"></ul></div>
+  </div></footer>
+</div>
+
+<script type="module" src="js/page.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
